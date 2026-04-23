@@ -16,9 +16,11 @@ $ find . -type f -size +100M -exec du -sh {} \;   ← injected into readline buf
 - [GitHub CLI](https://cli.github.com/) installed and authenticated (`gh auth login`)
   - Or set the `GITHUB_TOKEN` environment variable
 - `jq` installed (`brew install jq`)
-- zsh (default on macOS)
+- zsh (default on macOS) or fish
 
 ## Installation
+
+### zsh
 
 ```bash
 # 1. Add bin/shelp to PATH
@@ -27,6 +29,20 @@ ln -sf /path/to/shelp/bin/shelp /usr/local/bin/shelp
 # 2. Load zsh function (add to ~/.zshrc)
 echo 'source /path/to/shelp/shelp.zsh' >> ~/.zshrc
 source ~/.zshrc
+```
+
+### fish
+
+```bash
+# Load fish function (add to ~/.config/fish/config.fish)
+echo 'source /path/to/shelp/shelp.fish' >> ~/.config/fish/config.fish
+source ~/.config/fish/config.fish
+```
+
+Or copy/symlink directly into the fish functions directory:
+
+```bash
+ln -sf /path/to/shelp/shelp.fish ~/.config/fish/functions/shelp.fish
 ```
 
 ## Usage
@@ -58,7 +74,8 @@ shelp/
 ├── README.md
 ├── bin/
 │   └── shelp          # Standalone script (PATH-accessible)
-└── shelp.zsh          # zsh function (readline injection)
+├── shelp.zsh          # zsh function (readline injection)
+└── shelp.fish         # fish function (commandline injection)
 ```
 
 ## Customization
@@ -79,7 +96,9 @@ export SHELP_API_URL="https://api.openai.com/v1/chat/completions"  # Use OpenAI 
 
 ```bash
 rm /usr/local/bin/shelp
-# Remove the shelp source line from ~/.zshrc
+# zsh: Remove the shelp source line from ~/.zshrc
+# fish: Remove the shelp source line from ~/.config/fish/config.fish
+#       Or: rm ~/.config/fish/functions/shelp.fish
 ```
 
 ## License
